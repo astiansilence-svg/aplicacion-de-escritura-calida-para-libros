@@ -12,6 +12,14 @@ python3 build.py
 
 Solo necesita Python 3. Deja la app lista para publicar en `dist/` y la misma carpeta comprimida en `Madriguera.zip`. Se sube tal cual a cualquier alojamiento web con HTTPS.
 
+## Publicarla en GitHub Pages
+
+```
+./publicar.sh
+```
+
+Sube la app armada a la rama `gh-pages`. En Settings, Pages, la fuente es esa rama y la carpeta `/ (root)`.
+
 ## Qué hay en cada lugar
 
 - `src/`: el código. `store.js` (guardado), `editor.js` (editor y stickers), `fox.js` (asistente y ChatGPT), `ideas.js` (dictado), `files.js` (Word y copias), `app.js` (pantallas), `art.js` (dibujos), `sw.js` (uso sin conexión).
