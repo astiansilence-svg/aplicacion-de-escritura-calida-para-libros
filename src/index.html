@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Madriguera</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Un hogar para escribir libros, con un zorrito que ayuda.">
+<meta name="theme-color" content="#8a2a1a">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.openai.com; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; object-src 'none'; base-uri 'none'">
+<!--PWA-->
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="nosave" hidden role="alert">Este navegador no me deja guardar. No escribas acá todavía: abrí Madriguera en Safari o Chrome, sin modo privado.</div>
+<div id="app">
+<aside id="side" aria-label="Menú">
+  <button class="brand" data-a="home"><span id="logo"></span>Madriguera</button>
+  <form id="searchf" role="search"><input id="sq" type="search" placeholder="Buscar en todo" aria-label="Buscar en todas las hojas" enterkeyhint="search"></form>
+  <nav class="nav">
+    <button data-a="home" data-nav="home">{{house}}Inicio</button>
+    <button data-a="ideas" data-nav="ideas">{{lightbulb}}Ideas</button>
+    <button data-a="favs" data-nav="fav">{{star}}Favoritos</button>
+  </nav>
+  <div class="sh"><h2>Libros</h2><button class="ib" data-a="newbook" aria-label="Libro nuevo" title="Libro nuevo">{{folder-plus}}</button><button class="ib" data-a="newdoc" aria-label="Hoja nueva" title="Hoja nueva">{{file-plus-2}}</button></div>
+  <ul id="tree"></ul>
+  <div id="tagsh"><h2>Etiquetas</h2><div id="tags"></div></div>
+  <nav class="nav low">
+    <button data-a="trash" data-nav="trash">{{trash-2}}Papelera</button>
+    <button data-a="theme" id="thm"></button>
+    <button data-a="sound" id="snd">{{flame-kindling}}Sonido de hogar</button>
+    <button data-a="settings">{{settings}}Ajustes</button>
+  </nav>
+</aside>
+<main id="main"></main>
+<aside id="fox" aria-label="Zorrito asistente">
+  <header><span id="foxav"></span><div><b id="foxnm">Canela</b><small id="foxst"></small></div><button class="ib" data-a="settings" aria-label="Ajustes">{{settings}}</button><button class="ib" data-a="fox" aria-label="Cerrar">{{x}}</button></header>
+  <div id="scope" class="scope"></div>
+  <div id="tasks"></div>
+  <div id="cards" aria-live="polite"></div>
+  <form id="chatf"><textarea id="chatin" rows="1" placeholder="Preguntame algo" aria-label="Mensaje para el zorrito"></textarea><button class="go" aria-label="Enviar">{{arrow-up}}</button></form>
+</aside>
+</div>
+<button id="fab" data-a="fox" aria-label="Abrir el zorrito"></button>
+<div id="toast" role="status"></div>
+<script>
+const ICONS=/*ICONS*/{};
+/*JS*/
+$('#logo').innerHTML=foxFace('happy');$('#fab').innerHTML=foxFace('ok');
+$('#tasks').innerHTML=Object.entries(TASKS).map(([k,t])=>`<button data-a="task-${k}">${ic(t.i)}${t.t}</button>`).join('');
+</script>
+</body></html>
