@@ -1,0 +1,10 @@
+# Netlify arma la app y publica dist/ en cada cambio de la rama main
+[build]
+  command = "python3 build.py"
+  publish = "dist"
+
+# Que el teléfono siempre se entere de las versiones nuevas
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
